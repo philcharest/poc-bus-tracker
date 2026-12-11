@@ -1,0 +1,16 @@
+<main>
+  <h1>Live bus tracker</h1>
+  <p>Connection: {{ locationService.status() }} · Buses: {{ locationService.locations().size }}</p>
+  <div id="map" aria-label="Live bus locations"></div>
+  <ul>
+    @for (location of locationService.locations().values(); track location.busId) {
+      <li>
+        <strong>{{ location.busId }}</strong>:
+        {{ location.latitude }}, {{ location.longitude }}
+        @if (location.velocity !== null) { · {{ location.velocity }} km/h }
+      </li>
+    } @empty {
+      <li>Waiting for bus locations.</li>
+    }
+  </ul>
+</main>
