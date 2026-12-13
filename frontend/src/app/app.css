@@ -1,0 +1,10 @@
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+#map {
+  height: 65vh;
+  min-height: 300px;
+}
