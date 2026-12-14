@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5001
+
+### Location history (up to 500 records per page, ordered by id)
+GET {{baseUrl}}/api/locations?after=0
+
+### OwnTracks location (timestamp is current Unix time)
+POST {{baseUrl}}/api/locations
+Content-Type: application/json
+
+{"_type":"location","tid":"T9","lat":45.3,"lon":-72.15,"tst":{{$timestamp}}}
+
+### OwnTracks status
+POST {{baseUrl}}/api/locations
+Content-Type: application/json
+
+{"_type":"status"}
+
+### Invalid location
+POST {{baseUrl}}/api/locations
+Content-Type: application/json
+
+{"_type":"location","tid":"T9"}

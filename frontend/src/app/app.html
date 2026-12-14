@@ -1,6 +1,7 @@
 <main>
   <h1>Live bus tracker</h1>
   <p>Connection: {{ locationService.status() }} · Buses: {{ locationService.locations().size }}</p>
+  <p>{{ locationService.historyStatus() }} · Showing the last 24 hours of reported locations.</p>
   <div id="map" aria-label="Live bus locations"></div>
   <ul>
     @for (location of locationService.locations().values(); track location.busId) {
